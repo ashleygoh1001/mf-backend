@@ -2,7 +2,7 @@
   "crons": [
     {
       "path": "/api/cron/check-deadlines",
-      "schedule": "*/30 * * * *"
+      "schedule": "0 9 * * *"
     }
   ]
 }
