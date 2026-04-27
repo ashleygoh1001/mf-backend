@@ -8,3 +8,34 @@ body {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   -webkit-font-smoothing: antialiased;
 }
+/* globals.css */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+body {
+  height: 100%;
+  background: #080b10;
+  color: #c8d8f0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root {
+  --bg:        #080b10;
+  --surface:   #0f1521;
+  --surface2:  #151d2e;
+  --border:    #1e2d45;
+  --border2:   #253650;
+  --text:      #c8d8f0;
+  --muted:     #4a6080;
+  --dim:       #2a3f5f;
+  --amber:     #f59e0b;
+  --amber-dim: #92400e;
+  --cyan:      #38bdf8;
+  --cyan-dim:  #0c4a6e;
+  --green:     #34d399;
+  --red:       #f87171;
+  --purple:    #a78bfa;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --display: 'Syne', sans-serif;
+  --radius: 6px;
+}

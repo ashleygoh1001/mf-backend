@@ -5,38 +5,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@700;800&display=swap');
 
-/* ── Tokens ──────────────────────────────────────────────────────────────── */
-:root {
-  --bg:        #080b10;
-  --surface:   #0f1521;
-  --surface2:  #151d2e;
-  --border:    #1e2d45;
-  --border2:   #253650;
-
-  --text:      #c8d8f0;
-  --muted:     #4a6080;
-  --dim:       #2a3f5f;
-
-  --amber:     #f59e0b;
-  --amber-dim: #92400e;
-  --cyan:      #38bdf8;
-  --cyan-dim:  #0c4a6e;
-  --green:     #34d399;
-  --red:       #f87171;
-  --purple:    #a78bfa;
-
-  --mono: 'JetBrains Mono', ui-monospace, monospace;
-  --display: 'Syne', sans-serif;
-
-  --radius: 6px;
-}
-
-/* ── Reset ───────────────────────────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
-body { background: var(--bg); color: var(--text); font-family: var(--mono); font-size: 13px; }
-a { color: inherit; text-decoration: none; }
-
 /* ── Layout ──────────────────────────────────────────────────────────────── */
 .root {
   display: flex;
