@@ -1,0 +1,190 @@
+/* overlay.css — injected into github.com pages */
+
+/* ── Design tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --mf-radius: 8px;
+  --mf-font: 'Berkeley Mono', 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --mf-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Stalled: amber */
+  --mf-stalled-bg:     #fffbeb;
+  --mf-stalled-border: #f59e0b;
+  --mf-stalled-text:   #78350f;
+  --mf-stalled-strong: #92400e;
+
+  /* Vague: slate-blue */
+  --mf-vague-bg:       #f0f4ff;
+  --mf-vague-border:   #6366f1;
+  --mf-vague-text:     #312e81;
+  --mf-vague-strong:   #1e1b4b;
+
+  /* Design: teal */
+  --mf-design-bg:      #f0fdf9;
+  --mf-design-border:  #14b8a6;
+  --mf-design-text:    #134e4a;
+  --mf-design-strong:  #0f3d3a;
+
+  /* Nudge (inline): neutral dark */
+  --mf-nudge-bg:       #1e293b;
+  --mf-nudge-text:     #e2e8f0;
+  --mf-nudge-accent:   #38bdf8;
+}
+
+/* GitHub dark mode */
+[data-color-mode="dark"] {
+  --mf-stalled-bg:     #2d1f00;
+  --mf-stalled-border: #d97706;
+  --mf-stalled-text:   #fde68a;
+  --mf-stalled-strong: #fef3c7;
+
+  --mf-vague-bg:       #1e1b3a;
+  --mf-vague-border:   #818cf8;
+  --mf-vague-text:     #c7d2fe;
+  --mf-vague-strong:   #e0e7ff;
+
+  --mf-design-bg:      #0d2926;
+  --mf-design-border:  #2dd4bf;
+  --mf-design-text:    #99f6e4;
+  --mf-design-strong:  #ccfbf1;
+}
+
+/* ── Banner ─────────────────────────────────────────────────────────────────── */
+.mf-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  border-radius: var(--mf-radius);
+  border-left: 4px solid transparent;
+  font-family: var(--mf-font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+
+  /* Start hidden for animation */
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.mf-banner--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mf-banner--dismissed {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+/* Variants */
+.mf-banner--stalled {
+  background: var(--mf-stalled-bg);
+  border-color: var(--mf-stalled-border);
+  color: var(--mf-stalled-text);
+}
+.mf-banner--stalled strong { color: var(--mf-stalled-strong); }
+
+.mf-banner--vague {
+  background: var(--mf-vague-bg);
+  border-color: var(--mf-vague-border);
+  color: var(--mf-vague-text);
+}
+.mf-banner--vague strong { color: var(--mf-vague-strong); }
+
+.mf-banner--design {
+  background: var(--mf-design-bg);
+  border-color: var(--mf-design-border);
+  color: var(--mf-design-text);
+}
+.mf-banner--design strong { color: var(--mf-design-strong); }
+
+/* Icon */
+.mf-banner__icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+/* Body */
+.mf-banner__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mf-banner__body strong {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.mf-banner__body span {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* Dismiss button */
+.mf-banner__dismiss {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.5;
+  padding: 0 2px;
+  transition: opacity 150ms ease;
+  color: inherit;
+  align-self: flex-start;
+}
+.mf-banner__dismiss:hover { opacity: 1; }
+
+/* ── Inline review textarea nudge ────────────────────────────────────────────── */
+.mf-review-nudge {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-top: 6px;
+  border-radius: var(--mf-radius);
+  background: var(--mf-nudge-bg);
+  font-family: var(--mf-font);
+  font-size: 11.5px;
+  line-height: 1.5;
+  animation: mf-nudge-in 200ms ease forwards;
+}
+
+.mf-review-nudge strong {
+  color: var(--mf-nudge-accent);
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.mf-review-nudge span {
+  color: var(--mf-nudge-text);
+  opacity: 0.8;
+}
+
+@keyframes mf-nudge-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Stale badge (future use on participant avatars) ─────────────────────────── */
+.mf-stale-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-family: var(--mf-font-sans);
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  border-radius: 4px;
+  padding: 1px 5px;
+  vertical-align: middle;
+  margin-left: 4px;
+}

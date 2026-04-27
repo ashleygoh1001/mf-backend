@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Meaningful Feedback</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080b10; --surface: #0f1521; --border: #1e2d45; --border2: #253650;
+      --text: #c8d8f0; --muted: #4a6080; --accent: #38bdf8; --accent2: #818cf8;
+      --green: #34d399; --red: #f87171; --radius: 6px;
+      --font: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+    body { width: 340px; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 12px; }
+    .header { padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; gap: 10px; }
+    .header-icon { width: 26px; height: 26px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 5px; display: grid; place-items: center; font-size: 13px; }
+    .header-title { font-size: 11px; font-weight: 600; color: var(--text); }
+    .header-sub { font-size: 9px; color: var(--muted); margin-top: 1px; }
+    .status-bar { padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; font-size: 10px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s ease infinite; }
+    .dot.off { background: var(--muted); animation: none; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .muted { color: var(--muted); }
+    .val { color: var(--text); font-weight: 600; }
+    .section { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .section-label { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 9px; }
+    label { display: block; font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+    input[type=text],input[type=password],input[type=number] {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--text); font-family: var(--font); font-size: 10px; padding: 6px 9px; outline: none;
+      transition: border-color 150ms;
+    }
+    input:focus { border-color: var(--accent); }
+    input::placeholder { color: var(--muted); opacity: .5; }
+    .row { margin-bottom: 9px; }
+    .row:last-child { margin-bottom: 0; }
+    .hint { font-size: 9px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .hint a { color: var(--accent); text-decoration: none; }
+    .slider-row { display: flex; align-items: center; gap: 8px; }
+    input[type=range] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .slider-val { font-size: 11px; font-weight: 600; color: var(--accent); min-width: 30px; text-align: right; }
+    .repo-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 7px; max-height: 90px; overflow-y: auto; }
+    .repo-chip { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 3px 7px; font-size: 10px; color: var(--text); }
+    .repo-chip button { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 13px; line-height: 1; padding: 0; transition: color 150ms; }
+    .repo-chip button:hover { color: var(--red); }
+    .repo-empty { font-size: 10px; color: var(--muted); font-style: italic; }
+    .add-row { display: flex; gap: 5px; }
+    .add-row input { flex: 1; }
+    .btn-add { background: var(--border); border: none; color: var(--text); font-family: var(--font); font-size: 10px; font-weight: 600; padding: 0 9px; border-radius: var(--radius); cursor: pointer; white-space: nowrap; transition: background 150ms; }
+    .btn-add:hover { background: var(--accent); color: #000; }
+    .footer { padding: 10px 16px; }
+    .btn-save { width: 100%; background: var(--accent); color: #000; border: none; border-radius: var(--radius); font-family: var(--font); font-size: 11px; font-weight: 600; padding: 8px; cursor: pointer; transition: background 150ms; }
+    .btn-save:hover { background: #7dd3fc; }
+    .save-msg { text-align: center; font-size: 9px; color: var(--green); margin-top: 5px; height: 12px; transition: opacity 300ms; }
+    .save-msg.hidden { opacity: 0; }
+    .norms { display: flex; flex-direction: column; gap: 5px; }
+    .norm { display: flex; gap: 7px; font-size: 10px; color: var(--muted); line-height: 1.4; }
+    .norm-icon { color: var(--accent2); flex-shrink: 0; }
+    .dashboard-link { display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); color: var(--accent); font-size: 10px; padding: 7px; text-decoration: none; transition: border-color 150ms; margin-top: 8px; }
+    .dashboard-link:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">⚡</div>
+    <div>
+      <div class="header-title">meaningful-feedback</div>
+      <div class="header-sub">shared team dashboard · github overlay</div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div class="dot" id="dot"></div>
+    <span class="muted">connected to&nbsp;</span>
+    <span class="val" id="statusText">not configured</span>
+  </div>
+
+  <div class="section">
+    <div class="section-label">GitHub</div>
+    <div class="row">
+      <label for="tokenInput">Personal Access Token</label>
+      <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"/>
+      <div class="hint">Needs <code>repo</code> scope. <a href="https://github.com/settings/tokens" target="_blank">Generate →</a></div>
+    </div>
+    <div class="row">
+      <label>Stall threshold</label>
+      <div class="slider-row">
+        <input type="range" id="stallSlider" min="4" max="72" step="4" value="24"/>
+        <span class="slider-val" id="stallVal">24h</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Backend (shared team)</div>
+    <div class="row">
+      <label for="backendUrl">Dashboard URL</label>
+      <input type="text" id="backendUrl" placeholder="https://your-team.vercel.app"/>
+    </div>
+    <div class="row">
+      <label for="apiKey">Team API Key</label>
+      <input type="password" id="apiKey" placeholder="from team settings"/>
+      <div class="hint">Get this from your team lead or the dashboard settings page.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Enabled Repos <span style="font-weight:400;opacity:.5">(empty = all)</span></div>
+    <div class="repo-list" id="repoList"><span class="repo-empty">All repositories</span></div>
+    <div class="add-row">
+      <input type="text" id="repoInput" placeholder="owner/repo"/>
+      <button class="btn-add" id="addRepoBtn">Add</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Active Norms</div>
+    <div class="norms">
+      <div class="norm"><span class="norm-icon">⏱</span><span>PRs reviewed within threshold with specific comments</span></div>
+      <div class="norm"><span class="norm-icon">💬</span><span>No vague "LGTM-only" reviews</span></div>
+      <div class="norm"><span class="norm-icon">🗺</span><span>Design proposals get a response or next step recorded</span></div>
+      <div class="norm"><span class="norm-icon">🤝</span><span>Teammate concerns addressed directly, not accumulated</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="btn-save" id="saveBtn">Save settings</button>
+    <div class="save-msg hidden" id="saveMsg">✓ Saved</div>
+    <a id="dashboardLink" href="#" target="_blank" class="dashboard-link">
+      ↗ Open team dashboard
+    </a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
